@@ -1,0 +1,365 @@
+ * {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+ }
+
+ @font-face {
+     font-family: 'Montserrat';
+     src: url(../font/ofont.ru_Montserrat.ttf) format(truetype);
+     font-style: normal;
+     font-weight: normal;
+ }
+
+ @font-face {
+     font-family: 'SemiBold';
+     src: url(../font/ofont.ru_Open\ Sans.ttf) format(truetype);
+     font-style: normal;
+     font-weight: normal;
+ }
+
+ body {
+     font-family: 'Arial', sans-serif;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     padding: 20px;
+ }
+
+ .box_flex {
+     display: flex;
+     justify-content: space-between;
+ }
+
+ .flex-start {
+     display: flex;
+     justify-content: flex-start;
+ }
+
+ .surname__surname {
+     width: 400px;
+ }
+
+ .Name__Name {
+     width: 280px;
+ }
+
+ .patronymic {
+     width: 400px;
+ }
+
+ .dob-day {
+     margin-right: 20px;
+ }
+
+ .dob-month {
+     margin-right: 20px;
+ }
+
+ .dob-year {
+     margin-right: 20px;
+ }
+
+ .loan-form-container {
+     height: auto;
+     width: 100%;
+     max-width: 1200px;
+     border-radius: 15px;
+     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+     overflow: hidden;
+ }
+
+ .form-header {
+     padding: 30px;
+ }
+
+ .form-header h1 {
+     font-family: 'Montserrat';
+     font-weight: 600;
+     font-style: 'SemiBold';
+     font-size: 54px;
+     line-height: 90%;
+     letter-spacing: 0%;
+
+ }
+
+ .form-body {
+     padding: 0 30px;
+ }
+
+ .form-group {
+     margin-bottom: 20px;
+ }
+
+ label {
+     margin-top: 10px;
+     font-weight: 500;
+     font-size: 17px;
+     line-height: 150%;
+     letter-spacing: 0%;
+
+ }
+
+ input,
+ select {
+     width: 100%;
+     padding: 12px 15px;
+     border: 2px solid #e1e5e9;
+     font-size: 16px;
+     transition: border-color 0.3s ease;
+ }
+
+ input:focus,
+ select:focus {
+     outline: none;
+     border-color: #FD9802;
+ }
+
+
+ .amount-slider {
+     margin-top: 10px;
+     scrollbar-color: #FBA628;
+ }
+
+ .slider-value {
+     text-align: right;
+     font-size: 18px;
+     font-weight: bold;
+     color: black;
+     margin-top: 10px;
+ }
+
+ .submit-btn {
+     width: 215px;
+     height: 66px;
+     padding: 15px;
+     background: linear-gradient(180deg, #FBA628 0%, #E18E13 100%);
+     color: white;
+     border: none;
+     border-radius: 8px;
+     font-size: 16px;
+     font-weight: 600;
+     cursor: pointer;
+     transition: all 0.3s ease;
+     margin-top: 40px;
+ }
+
+ .submit-btn:hover {
+     transform: translateY(-2px);
+     box-shadow: 0 5px 15px rgba(158, 199, 28, 0.4);
+ }
+
+ .loan-info {
+     background: #f8f9fa;
+     padding: 15px;
+     border-radius: 8px;
+     margin-top: 20px;
+     font-size: 14px;
+ }
+
+ .info-row {
+     display: flex;
+     justify-content: space-between;
+     margin-bottom: 8px;
+ }
+
+ .info-row:last-child {
+     margin-bottom: 0;
+     font-weight: bold;
+     border-top: 1px solid #e1e5e9;
+     padding-top: 8px;
+ }
+
+ .dob-region {
+     width: 550px;
+ }
+
+ .dob-city {
+     width: 550px;
+
+ }
+
+ hr {
+     margin: 20px 0;
+ }
+
+ .phone {
+     width: 400px;
+     height: 58px;
+ }
+
+ .email {
+     width: 700px;
+     height: 58px;
+ }
+
+ .passport {
+     margin-top: 100px;
+ }
+
+ .number-series {
+     width: 350px;
+ }
+
+ .code {
+     width: 350px;
+ }
+
+ .date {
+     width: 350px;
+ }
+
+ .registration_region {
+     width: 560px;
+ }
+
+ .registration_city {
+     width: 560px;
+ }
+
+ h2 {
+     margin: 20px 0;
+ }
+
+ .Centre {
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     flex-direction: column;
+     padding: 30px;
+ }
+
+ .street {
+     width: 460px;
+ }
+
+ .house {
+     width: 150px;
+ }
+
+ .body {
+     width: 255px;
+ }
+
+ .flat {
+     width: 150px;
+ }
+
+
+
+ .slider-container {
+     width: 100%;
+     background: white;
+     border-radius: 15px;
+     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+     padding: 40px;
+ }
+
+ .custom-slider {
+     position: relative;
+     margin: 40px 0;
+ }
+
+ .slider-labels {
+     display: flex;
+     justify-content: space-between;
+     margin-bottom: 10px;
+     font-size: 14px;
+     color: #666;
+ }
+
+ .slider-track {
+     height: 6px;
+     background: #e1e5e9;
+     border-radius: 3px;
+     position: relative;
+ }
+
+ .slider-progress {
+     height: 100%;
+     background: linear-gradient(90deg, #FD9802);
+     border-radius: 3px;
+     position: absolute;
+     left: 0;
+     width: 0%;
+
+ }
+
+ .slider-input {
+     width: 100%;
+     height: 6px;
+     -webkit-appearance: none;
+     appearance: none;
+     background: transparent;
+     position: absolute;
+     top: 0;
+     left: 0;
+     cursor: pointer;
+     z-index: 2;
+ }
+
+ .slider-input::-webkit-slider-thumb {
+     -webkit-appearance: none;
+     appearance: none;
+     width: 24px;
+     height: 24px;
+     border-radius: 50%;
+     background: #FD9802;
+     border: 3px solid white;
+     cursor: pointer;
+     transition: all 0.2s ease;
+ }
+
+ .slider-input::-webkit-slider-thumb:hover {
+     transform: scale(1.1);
+ }
+
+ .slider-input::-moz-range-thumb {
+     width: 24px;
+     height: 24px;
+     border-radius: 50%;
+     background: #82A514;
+     border: 3px solid white;
+     box-shadow: 0 2px 10px rgba(130, 165, 20, 0.5);
+     cursor: pointer;
+ }
+
+ .slider-value {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     margin-top: 30px;
+ }
+
+ .value-display {
+     font-size: 24px;
+     font-weight: bold;
+
+     margin-right: 10px;
+ }
+
+ .value-label {
+     font-size: 18px;
+     color: #666;
+ }
+
+
+ @media (max-width: 480px) {
+     .slider-container {
+         padding: 30px 25px;
+     }
+
+     .value-display {
+         font-size: 36px;
+     }
+ }
+
+ @media (max-width: 480px) {
+     .form-body {
+         padding: 20px;
+     }
+
+     .form-header {
+         padding: 20px;
+     }
+ }

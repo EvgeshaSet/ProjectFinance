@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выбор срока займа</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        .slider-container {
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+        }
+
+        .custom-slider {
+            position: relative;
+            margin: 40px 0;
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .slider-track {
+            height: 6px;
+            background: #e1e5e9;
+            border-radius: 3px;
+            position: relative;
+        }
+
+        .slider-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #FD9802);
+            border-radius: 3px;
+            position: absolute;
+            left: 0;
+            width: 0%;
+
+        }
+
+        .slider-input {
+            width: 100%;
+            height: 6px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            position: absolute;
+            top: 0;
+            left: 0;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .slider-input::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #FD9802;
+            border: 3px solid white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .slider-input::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        .slider-input::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #82A514;
+            border: 3px solid white;
+            box-shadow: 0 2px 10px rgba(130, 165, 20, 0.5);
+            cursor: pointer;
+        }
+
+        .slider-value {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .value-display {
+            font-size: 24px;
+            font-weight: bold;
+
+            margin-right: 10px;
+        }
+
+        .value-label {
+            font-size: 18px;
+            color: #666;
+        }
+
+        .form-group {
+            height: 6px;
+            background: #e1e5e9;
+            border-radius: 3px;
+            position: relative;
+        }
+
+        .box_flex {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .slider-progress-money {
+            height: 100%;
+            background: linear-gradient(90deg, #FD9802);
+            border-radius: 3px;
+            position: absolute;
+            left: 0;
+            width: 0%;
+        }
+
+
+
+        @media (max-width: 480px) {
+            .slider-container {
+                padding: 30px 25px;
+            }
+
+            .value-display {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slider-container">
+        <form id="loanForm">
+
+            <div class="form-group">
+                <div class="box_flex">
+                    <label for="amount">Сумма</label>
+                    <div class="slider-value" id="amountValue">15 000 ₽</div>
+                </div>
+                <div class="slider-money">
+                    <div class="slider-progress-money" id="sliderProgressMoney"></div>
+                    <input type="range" id="amount" class="slider-input" name="amount" min="1000" max="50000"
+                        step="1000" value="15000">
+                </div>
+            </div>
+
+
+            <div class="custom-slider">
+                <div class="slider-labels">
+                    <span>Срок</span>
+                    <div class="slider-value">
+                        <div class="value-display" id="valueDisplay">30</div>
+                        <div class="value-label" id="valueLabel">дней</div>
+                    </div>
+                </div>
+
+                <div class="slider-track">
+                    <div class="slider-progress" id="sliderProgress"></div>
+                    <input type="range" id="termSlider" class="slider-input" min="7" max="90" value="30" step="1">
+                </div>
+            </div>
+
+            <button class="confirm-btn" onclick="confirmSelection()">
+                Выбрать срок
+            </button>
+        </form>
+    </div>
+
+
+
+    </div>
+
+    <script>
+        const termSlider = document.getElementById('termSlider');
+        const valueDisplay = document.getElementById('valueDisplay');
+        const valueLabel = document.getElementById('valueLabel');
+        const sliderProgress = document.getElementById('sliderProgress');
+
+        function updateSlider() {
+            const value = parseInt(termSlider.value);
+
+
+            valueDisplay.textContent = value;
+
+
+            valueLabel.textContent = getDayLabel(value);
+
+
+            const min = parseInt(termSlider.min);
+            const max = parseInt(termSlider.max);
+            const progress = ((value - min) / (max - min)) * 100;
+            sliderProgress.style.width = progress + '%';
+        }
+
+        function getDayLabel(days) {
+            const lastDigit = days % 10;
+            const lastTwoDigits = days % 100;
+
+            if (lastTwoDigits >= 11 && lastTwoDigits <= 14) {
+                return 'дней';
+            }
+
+            if (lastDigit === 1) {
+                return 'день';
+            } else if (lastDigit >= 2 && lastDigit <= 4) {
+                return 'дня';
+            } else {
+                return 'дней';
+            }
+        }
+
+        termSlider.addEventListener('input', updateSlider);
+
+
+        function confirmSelection() {
+            const selectedDays = termSlider.value;
+            const dayLabel = getDayLabel(selectedDays);
+            alert(`Выбран срок: ${selectedDays} ${dayLabel}`);
+
+
+            console.log('Выбранный срок:', selectedDays);
+        }
+
+        updateSlider();
+
+        const amountSlider = document.getElementById('amount');
+        const amountValue = document.getElementById('amountValue');
+        const periodSelect = document.getElementById('period');
+        const sliderProgressMoney = document.getElementById('sliderProgressMoney');
+
+
+        const infoAmount = document.getElementById('infoAmount');
+        const infoPeriod = document.getElementById('infoPeriod');
+        const infoTotal = document.getElementById('infoTotal');
+
+        function formatNumber(num) {
+            return new Intl.NumberFormat('ru-RU').format(num);
+        }
+
+        function calculateTotal() {
+            const amount = parseInt(amountSlider.value);
+            const period = parseInt(periodSelect.value);
+            const dailyRate = 0.01;
+            const total = amount + (amount * dailyRate * period);
+
+            infoAmount.textContent = formatNumber(amount) + ' ₽';
+            infoPeriod.textContent = period + ' дней';
+            infoTotal.textContent = formatNumber(Math.round(total)) + ' ₽';
+        }
+
+        amountSlider.addEventListener('input', function () {
+            const value = formatNumber(this.value);
+            amountValue.textContent = value + ' ₽';
+            calculateTotal();
+        });
+
+        periodSelect.addEventListener('change', calculateTotal);
+
+        calculateTotal();
+    </script>
+</body>
+
+</html>

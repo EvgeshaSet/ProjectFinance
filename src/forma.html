@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Онлайн заявка на микрозайм</title>
+    <link rel="stylesheet" href="Css/bootstrap-reboot.min.css">
+    <link rel="stylesheet" href="Css/__style_form.css">
+</head>
+
+<body>
+   
+        <div class="loan-form-container">
+            <div class="form-header">
+                <h1>Онлайн заявка на микрозайм</h1>
+            </div>
+
+            <div class="form-body">
+                <form id="loanForm">
+                    <div class="form-group">
+                        <div class="box_flex">
+                            <label for="amount">Сумма</label>
+                            <div class="slider-value" id="amountValue">15 000 ₽</div>
+                        </div>
+                        <input type="range" id="amount" name="amount" min="1000" max="50000" step="1000" value="15000">
+                    </div>
+
+                    <div class="form-group">
+                        <div class="box_flex">
+                            <label for="amount">Срок</label>
+                            <div class="slider-value" id="amountValue">15 000 ₽</div>
+                        </div>
+                        <input type="range" id="amount" name="amount" min="1000" max="50000" step="1000" value="15000"
+                            class="amount-slider">
+                    </div>
+
+                    <h2>Основные данные</h2>
+
+                    <div class="box_flex">
+                        <div class="surname__surname">
+                            <label for="firstName">Фамилия*</label>
+                            <input class="lastName" type="text" id="firstName" name="firstName" required
+                                placeholder="Иванов">
+                        </div>
+
+                        <div class="Name__Name">
+                            <label for="lastName">Имя*</label>
+                            <input class="lastName" type="text" id="lastName" name="lastName" required
+                                placeholder="Иван">
+                        </div>
+
+                        <div class="patronymic">
+                            <label for="lastName">Отчество*</label>
+                            <input class="lastName" type="text" id="lastName" name="lastName" required
+                                placeholder="Иванович">
+                        </div>
+                    </div>
+
+                    <div class="flex-start">
+                        <div class="dob-day">
+                            <label for="dob-day">День*</label>
+                            <select id="dob-day" name="dob-day">
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                                <option value="13">13</option>
+                                <option value="14">14</option>
+                                <option value="15">15</option>
+                                <option value="16">16</option>
+                                <option value="17">17</option>
+                                <option value="18">18</option>
+                                <option value="19">19</option>
+                                <option value="20">20</option>
+                                <option value="21">21</option>
+                                <option value="22">22</option>
+                                <option value="23">23</option>
+                                <option value="24">24</option>
+                                <option value="25">25</option>
+                                <option value="26">26</option>
+                                <option value="27">27</option>
+                                <option value="28">28</option>
+                                <option value="29">29</option>
+                                <option value="30">30</option>
+                                <option value="31">31</option>
+                            </select>
+                        </div>
+                        <div class="dob-month">
+                            <label for="dob-month">Месяц*</label>
+                            <select id="dob-month" name="dob-month">
+                                <option value="1">Январь</option>
+                                <option value="2">Февраль</option>
+                                <option value="3">Март</option>
+                                <option value="4">Апрель</option>
+                                <option value="5">Май</option>
+                                <option value="6">Июнь</option>
+                                <option value="7">Июль</option>
+                                <option value="8">Август</option>
+                                <option value="9">Сентябрь</option>
+                                <option value="10">Октябрь</option>
+                                <option value="11">Ноябрь</option>
+                                <option value="12">Декабрь</option>
+                            </select>
+                        </div>
+                        <div class="dob-year">
+                            <label for="dob-year">Год*</label>
+                            <select id="dob-year" name="dob-year">
+                                <option value="1983">1983</option>
+                                <option value="1984">1984</option>
+                                <option value="1985">1985</option>
+                                <option value="1986">1986</option>
+                                <option value="1987">1987</option>
+                                <option value="1988">1988</option>
+                                <option value="1989">1989</option>
+                                <option value="1990">1990</option>
+                                <option value="1991">1991</option>
+                                <option value="1992">1992</option>
+                                <option value="1993">1993</option>
+                                <option value="1994">1994</option>
+                                <option value="1995">1995</option>
+                                <option value="1996">1996</option>
+                                <option value="1997">1997</option>
+                                <option value="1998">1998</option>
+                                <option value="1999">1999</option>
+                                <option value="2000">2000</option>
+                                <option value="2001">2001</option>
+                                <option value="2002">2002</option>
+                                <option value="2003">2003</option>
+                                <option value="2004">2004</option>
+                                <option value="2005">2005</option>
+                                <option value="2006">2006</option>
+                                <option value="2007">2007</option>
+                            </select>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="box_flex">
+                        <div class="dob-region">
+                            <label for="dob-region">Регион*</label>
+                            <select id="dob-region" name="dob-region">
+                                <option value="1">Адыгея Республика</option>
+                                <option value="2">Алтай Республик</option>
+                                <option value="3">Алтайский край</option>
+                                <option value="4">Амурская область</option>
+                                <option value="5">Архангельская область</option>
+                                <option value="6">Астраханская область</option>
+                                <option value="7">Башкортостан Республика</option>
+                                <option value="8">Белгородская область</option>
+                                <option value="9">Брянская область</option>
+                                <option value="10">Бурятия Республика</option>
+                                <option value="11">Владимирская область</option>
+                                <option value="12">Волгоградская область</option>
+                                <option value="13">Вологодская область</option>
+                                <option value="14">Воронежская область</option>
+                                <option value="15">Дагестан Республика</option>
+                                <option value="16">Еврейская автономная область</option>
+                                <option value="17">Забайкальский край</option>
+                                <option value="18">Ивановская область</option>
+                                <option value="19">Ингушетия Республика</option>
+                                <option value="20">Иркутская область</option>
+                                <option value="21">Кабардино-Балкарская Республика</option>
+                                <option value="22">Калининградская область</option>
+                                <option value="23">Калмыкия Республика</option>
+                                <option value="24">Калужская область</option>
+                                <option value="25">Камчатский край</option>
+                            </select>
+                        </div>
+
+                        <div class="dob-city">
+                            <label for="dob-city">Город*</label>
+                            <select id="dob-city" name="dob-city">
+                                <option value="1">Краснодар</option>
+                                <option value="2">Новороссийск</option>
+                                <option value="3">Сочи</option>
+                                <option value="4">Москва</option>
+                                <option value="5">Питер</option>
+                                <option value="6">Ростов</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="box_flex">
+                        <div class="phone">
+                            <label for="phone">Телефон</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="+7 (___) ___-__-__">
+                        </div>
+
+                        <div class="email">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required placeholder="your@email.com">
+                        </div>
+                    </div>
+
+
+                    <div class="passport">
+                        <hr>
+                        <h2>Паспортные данные</h2>
+                        <div class="box_flex">
+                            <div class="number-series">
+                                <label for="passport-series">Серия и номер*</label>
+                                <input class="series_number" type="text" id="passport-number-series"
+                                    name="passport-number-series" pattern="[0-9] {10}" title="10 цифр" maxlength="10"
+                                    required>
+                            </div>
+
+                            <div class="code">
+                                <label for="subdivision-code">Код подразделения*</label>
+                                <input class="code__code" type="text" id="subdivision-code" name="subdivision-code"
+                                    pattern="[0-9] {6}" title="6 цифр" maxlength="6" required>
+                            </div>
+
+                            <div class="date">
+                                <label for="date-of-issue">Дата выдачи*</label>
+                                <input class="date__date" type="text" id="date of issue" name="date of issue"
+                                    pattern="[0-9] {8}" title="8 цифр" maxlength="8" required>
+                            </div>
+                        </div>
+
+                        <div class="issued_by_whom">
+                            <label for="issued_by_whom">Кем выдан*</label>
+                            <input class="issued_by_whom" required placeholder="Паспорт выдан..." type="text">
+                        </div>
+
+                        <hr>
+                        <h2>Место жительства по прописке</h2>
+
+                        <div class="box_flex">
+                            <div class="registration_region">
+                                <label for="region">Регион*</label>
+                                <input class="region" required placeholder="Укажите регион" type="text">
+                            </div>
+
+                            <div class="registration_city">
+                                <label for="city">Город*</label>
+                                <input class="city" required placeholder="Укажите город" type="text">
+                            </div>
+                        </div>
+
+                        <div class="box_flex">
+                            <div class="street">
+                                <label for="street">Улица*</label>
+                                <input class="street__street" required placeholder="Укажите улицу" type="text">
+                            </div>
+
+                            <div class="house">
+                                <label for="house">Дом*</label>
+                                <input class="house__house" required placeholder="_ _ _" type="text">
+                            </div>
+
+                            <div class="body">
+                                <label for="body">Корпус*</label>
+                                <input class="body__body" required placeholder="_ _ _" type="text">
+                            </div>
+
+                            <div class="flat">
+                                <label for="flat">Квартира*</label>
+                                <input class="flat_flat" required placeholder="_ _ _" type="text">
+                            </div>
+                        </div>
+                        <hr>
+                        <h2>Место фактического проживания</h2>
+
+                        <div class="box_flex">
+                            <div class="street">
+                                <label for="street">Улица*</label>
+                                <input class="street__street" required placeholder="Укажите улицу" type="text">
+                            </div>
+
+                            <div class="house">
+                                <label for="house">Дом*</label>
+                                <input class="house__house" required placeholder="_ _ _" type="text">
+                            </div>
+
+                            <div class="body">
+                                <label for="body">Корпус*</label>
+                                <input class="body__body" required placeholder="_ _ _" type="text">
+                            </div>
+
+                            <div class="flat">
+                                <label for="flat">Квартира*</label>
+                                <input class="flat_flat" required placeholder="_ _ _" type="text">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="Centre">
+                        <p><input type="checkbox" name="a" value=""> Отправляя заявку, я даю согласие на <b>обработку
+                                моих
+                                персональных данных</b></p>
+                        <button type="submit" class="submit-btn">Получить деньги</button>
+                    </div>
+
+                    <div class="slider-container">
+                        <div class="custom-slider">
+                            <div class="slider-labels">
+                                <span>Срок</span>
+                                <div class="slider-value">
+                                    <div class="value-display" id="valueDisplay">30</div>
+                                    <div class="value-label" id="valueLabel">дней</div>
+                                </div>
+                            </div>
+
+                            <div class="slider-track">
+                                <div class="slider-progress" id="sliderProgress"></div>
+                                <input type="range" id="termSlider" class="slider-input" min="7" max="90" value="30"
+                                    step="1">
+                            </div>
+                        </div>
+
+                        <button class="confirm-btn" onclick="confirmSelection()">
+                            Выбрать срок
+                        </button>
+
+                </form>
+            </div>
+        </div>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
